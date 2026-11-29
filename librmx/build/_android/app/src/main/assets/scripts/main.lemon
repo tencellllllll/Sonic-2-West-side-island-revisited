@@ -1,0 +1,13 @@
+// Entry point called once when Oxygen Engine starts
+function void Init()
+{
+    // Initialize emulated Genesis hardware & boot the loaded ROM
+    System.setupCallFrame("EntryPoint")
+}
+
+// Called every frame (60 FPS)
+function void updateGame(float deltaSeconds)
+{
+    // Advance one frame of Genesis 68k emulation
+    System.updateEmulator()
+}
