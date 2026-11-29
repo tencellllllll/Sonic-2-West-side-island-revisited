@@ -1,0 +1,6 @@
+{
+	"GameTitle": "Sonic 2: West Side Island Revisited",
+	"ScriptsDir": "scripts",
+	"MainScript": "scripts/main.lemon",
+	"RomSize": "1048576"
+}
