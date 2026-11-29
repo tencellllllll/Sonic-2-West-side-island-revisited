@@ -55,7 +55,7 @@ file(GLOB MINIZIP_SOURCES ${WORKSPACE_DIR}/framework/external/zlib/zlib/contrib/
 
 add_library(minizip SHARED ${MINIZIP_SOURCES})
 
-target_ltarget_link_libraries(minizip z)		# zlib
+target_link_libraries(minizip z)		# zlib
 
 
 
@@ -67,8 +67,8 @@ file(GLOB IMGUI_SOURCES ${WORKSPACE_DIR}/framework/external/imgui/imgui/*.cpp
 
 add_library(imgui ${IMGUI_SOURCES})
 
-target_ltarget_link_libraries(imgui SDL2)
-target_ltarget_link_libraries(imgui GLESv2)
+target_link_libraries(imgui SDL2)
+target_link_libraries(imgui GLESv2)
 
 
 
@@ -78,9 +78,9 @@ file(GLOB_RECURSE RMXBASE_SOURCES ${WORKSPACE_DIR}/librmx/source/rmxbase/*.cpp)
 
 add_library(rmxbase SHARED ${RMXBASE_SOURCES})
 
-target_ltarget_link_libraries(rmxbase z)		# zlib
-target_ltarget_link_libraries(rmxbase android)
-target_ltarget_link_libraries(rmxbase log)
+target_link_libraries(rmxbase z)		# zlib
+target_link_libraries(rmxbase android)
+target_link_libraries(rmxbase log)
 
 
 
@@ -90,9 +90,9 @@ file(GLOB_RECURSE RMXMEDIA_SOURCES ${WORKSPACE_DIR}/librmx/source/rmxmedia/*.cpp
 
 add_library(rmxmedia SHARED ${RMXMEDIA_SOURCES})
 
-target_ltarget_link_libraries(rmxmedia SDL2)
-target_ltarget_link_libraries(rmxmedia GLESv2)
-target_ltarget_link_libraries(rmxmedia rmxbase)
+target_link_libraries(rmxmedia SDL2)
+target_link_libraries(rmxmedia GLESv2)
+target_link_libraries(rmxmedia rmxbase)
 
 
 
@@ -102,8 +102,8 @@ file(GLOB RMXEXT_OGGVORBIS_SOURCES ${WORKSPACE_DIR}/librmx/source/rmxext_oggvorb
 
 add_library(rmxext_oggvorbis ${RMXEXT_OGGVORBIS_SOURCES})
 
-target_ltarget_link_libraries(rmxext_oggvorbis rmxmedia)
-target_ltarget_link_libraries(rmxext_oggvorbis oggvorbis)
+target_link_libraries(rmxext_oggvorbis rmxmedia)
+target_link_libraries(rmxext_oggvorbis oggvorbis)
 
 
 
@@ -113,7 +113,7 @@ file(GLOB_RECURSE LEMONSCRIPT_SOURCES ${WORKSPACE_DIR}/Oxygen/lemonscript/source
 
 add_library(lemonscript ${LEMONSCRIPT_SOURCES})
 
-target_ltarget_link_libraries(lemonscript rmxbase)
+target_link_libraries(lemonscript rmxbase)
 
 
 
@@ -123,7 +123,7 @@ file(GLOB_RECURSE OXYGEN_NETCORE_SOURCES ${WORKSPACE_DIR}/Oxygen/oxygenengine/so
 
 add_library(oxygen_netcore ${OXYGEN_NETCORE_SOURCES})
 
-target_ltarget_link_libraries(oxygen_netcore rmxbase)
+target_link_libraries(oxygen_netcore rmxbase)
 
 
 
@@ -133,12 +133,12 @@ file(GLOB_RECURSE OXYGEN_SOURCES ${WORKSPACE_DIR}/Oxygen/oxygenengine/source/oxy
 
 add_library(oxygen ${OXYGEN_SOURCES})
 
-target_ltarget_link_libraries(oxygen minizip)
-target_ltarget_link_libraries(oxygen rmxmedia)
-target_ltarget_link_libraries(oxygen rmxext_oggvorbis)
-target_ltarget_link_libraries(oxygen lemonscript)
-target_ltarget_link_libraries(oxygen imgui)
-target_ltarget_link_libraries(oxygen oxygen_netcore)
+target_link_libraries(oxygen minizip)
+target_link_libraries(oxygen rmxmedia)
+target_link_libraries(oxygen rmxext_oggvorbis)
+target_link_libraries(oxygen lemonscript)
+target_link_libraries(oxygen imgui)
+target_link_libraries(oxygen oxygen_netcore)
 
 
 
@@ -148,5 +148,5 @@ file(GLOB_RECURSE OXYGENAPP_SOURCES ${WORKSPACE_DIR}/Oxygen/oxygenengine/source/
 
 add_library(main SHARED ${OXYGENAPP_SOURCES})
 
-target_ltarget_link_libraries(main oxygen)
+target_link_libraries(main oxygen)
 target_link_libraries(main oxygen)
