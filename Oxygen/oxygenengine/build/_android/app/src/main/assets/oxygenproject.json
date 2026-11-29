@@ -2,14 +2,14 @@
 	"Identifier": "s2wsir",
 	"ShortName": "S2 WSIR",
 	"FullName": "Sonic 2: West Side Island Revisited",
-	"Rom": "sonic2.bin",
+	"Rom": "Sonic_The_Hedgehog_2_W_REV01_b9.bin",
 	"RomCheck": "size=1048576",
 	"RomInfos":
 	{
 		"Sonic2":
 		{
 			"SteamGameName": "Sonic the Hedgehog 2",
-			"SteamRomName": "sonic2.bin"
+			"SteamRomName": "Sonic_The_Hedgehog_2_W_REV01_b9.bin"
 		}
 	},
 	"Scripts":
