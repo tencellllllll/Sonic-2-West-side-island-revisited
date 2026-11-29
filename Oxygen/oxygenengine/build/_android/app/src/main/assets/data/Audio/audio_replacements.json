@@ -1,0 +1,4 @@
+{
+	"menu_remastered": { "File": "options_remastered.ogg", "Type": "Music", "LoopStart": "44100" },
+	"0x91":            { "File": "options_remastered.ogg", "Type": "Music", "LoopStart": "44100" }
+}
