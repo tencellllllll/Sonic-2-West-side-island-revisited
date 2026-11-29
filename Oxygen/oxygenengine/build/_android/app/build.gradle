@@ -8,15 +8,15 @@ else {
 }
 
 android {
-    compileSdkVersion 36
-    ndkVersion "26.1.10909125"
+    compileSdkVersion 35
+    ndkVersion "27.0.12077973"
     defaultConfig {
         if (buildAsApplication) {
             applicationId "org.s2wsir.app"
-            namespace "org.s2wsir.app"
+            namespace "org.eukaryot.sonic3air"
         }
         minSdkVersion 23
-        targetSdkVersion 29     // Can't go higher, as requestLegacyExternalStorage in the manifest won't work otherwise
+        targetSdkVersion 29
         versionCode 1
         versionName "0.1.0"
         externalNativeBuild {
@@ -32,11 +32,11 @@ android {
             minifyEnabled false
         }
         release {
-            debuggable false     // Set to true to allow for "Attach debugger" even for signed APKs
+            debuggable false
             minifyEnabled false
         }
     }
-    namespace 'org.s2wsir.app'
+    namespace 'org.eukaryot.sonic3air'
     androidResources {
         ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
     }
@@ -69,6 +69,4 @@ android {
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-}
-tation fileTree(include: ['*.jar'], dir: 'libs')
 }
