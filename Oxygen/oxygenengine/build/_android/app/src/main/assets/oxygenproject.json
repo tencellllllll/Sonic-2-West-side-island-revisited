@@ -1,6 +1,19 @@
 {
-	"GameTitle": "Sonic 2: West Side Island Revisited",
-	"ScriptsDir": "scripts",
-	"MainScript": "scripts/main.lemon",
-	"RomSize": "1048576"
+	"Identifier": "s2wsir",
+	"ShortName": "S2 WSIR",
+	"FullName": "Sonic 2: West Side Island Revisited",
+	"Rom": "sonic2.bin",
+	"RomCheck": "size=1048576",
+	"RomInfos":
+	{
+		"Sonic2":
+		{
+			"SteamGameName": "Sonic the Hedgehog 2",
+			"SteamRomName": "sonic2.bin"
+		}
+	},
+	"Scripts":
+	{
+		"MainScriptName": "main.lemon"
+	}
 }
