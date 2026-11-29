@@ -1,30 +1,71 @@
+// ============================================================================
+// Sonic 2: West Side Island Revisited (S2 WSIR) - Core Entry & Controls
+// ============================================================================
 
-//# script-feature-level(2)
+global u8 setting.audio_mode = 1      // 1 = Remastered (.ogg), 0 = Original YM2612
+global u8 setting.super_button = 1    // 1 = Dedicated Y button for Super, 0 = Original Sonic 2 (any jump)
+global u8 s2.booted = 0
+global u8 s2.prev_pad1 = 0
 
-#if 0
-
-
-function void main()
+function void Init()
 {
-	u32 a = 0xfffff4e4
-	u16 result = (0xfffff580 - (a + 4)) / 8
-	Log = result
+    if (s2.booted == 0)
+    {
+        s2.booted = 1
+        System.setupCallFrame(0x000200)
+    }
 }
 
-
-#else
-
-
-include script01
-include unittests
-include testcode/?
-
-function void main()
+function void updateGame(float deltaSeconds)
 {
-	script01()
-	debugLog("")	// Empty line
-	runTests()
+    updateSonic2Controls()
+    updateRemasteredAudio()
 }
 
+// Translates Oxygen Engine inputs into Sonic 2's 68k controller RAM ($FFFFF604/$FFFFF605)
+function void updateSonic2Controls()
+{
+    u8 pad = 0x00
 
-#endif
+    // D-Pad
+    if (Input.buttonDown(BUTTON_UP))    pad |= 0x01
+    if (Input.buttonDown(BUTTON_DOWN))  pad |= 0x02
+    if (Input.buttonDown(BUTTON_LEFT))  pad |= 0x04
+    if (Input.buttonDown(BUTTON_RIGHT)) pad |= 0x08
+
+    // Jump buttons (A and B on touch overlay -> Genesis B and C)
+    if (Input.buttonDown(BUTTON_A))     pad |= 0x20  // Genesis C
+    if (Input.buttonDown(BUTTON_B))     pad |= 0x10  // Genesis B
+
+    // Start button
+    if (Input.buttonDown(BUTTON_START)) pad |= 0x80
+
+    // Dedicated Y button for Super Sonic transformation (Genesis A = 0x40)
+    if (Input.buttonDown(BUTTON_Y))
+    {
+        pad |= 0x40
+    }
+
+    // Write held and newly-pressed bitmasks to Sonic 2 Player 1 RAM
+    u8 pressed = pad & ~s2.prev_pad1
+    u8[0xfffff604] = pad
+    u8[0xfffff605] = pressed
+    s2.prev_pad1 = pad
+}
+
+function void updateRemasteredAudio()
+{
+    if (setting.audio_mode != 1)
+        return
+
+    u8 queuedSound = u8[0xfffff00a]
+    if (queuedSound >= 0x81 && queuedSound <= 0x9f)
+    {
+        string trackKey = stringformat("0x%02x", queuedSound)
+        if (Audio.isAudioDefined(trackKey))
+        {
+            Audio.playAudio(trackKey)
+            u8[0xfffff00a] = 0x00
+        }
+    }
+}
