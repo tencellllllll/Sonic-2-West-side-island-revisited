@@ -1,8 +1,7 @@
 {
-	"s2_levelselect_bg": { "File": "images/s2_levelselect_bg.png", "Center": "0,0" },
-	"s2_options_bg_0":   { "File": "images/s2_options_sheet.png",  "Rect": "0,0,256,224",   "Center": "0,0" },
-	"s2_options_bg_1":   { "File": "images/s2_options_sheet.png",  "Rect": "0,232,256,224", "Center": "0,0" },
-	"s2_options_bg_2":   { "File": "images/s2_options_sheet.png",  "Rect": "0,464,256,224", "Center": "0,0" },
-	"s2_options_bg_3":   { "File": "images/s2_options_sheet.png",  "Rect": "0,696,256,224", "Center": "0,0" },
-	"s2_menu_sidebar":   { "File": "images/s2_menu_sidebar.png",   "Center": "0,0" }
+	"s2_levelselect_bg": { "File": "../images/s2_levelselect_bg.png", "Center": "0,0" },
+	"s2_options_bg_0":   { "File": "../images/s2_options_sheet.png", "Rect": "0,0,256,224",   "Center": "0,0" },
+	"s2_options_bg_1":   { "File": "../images/s2_options_sheet.png", "Rect": "0,232,256,224", "Center": "0,0" },
+	"s2_options_bg_2":   { "File": "../images/s2_options_sheet.png", "Rect": "0,464,256,224", "Center": "0,0" },
+	"s2_options_bg_3":   { "File": "../images/s2_options_sheet.png", "Rect": "0,696,256,224", "Center": "0,0" }
 }
