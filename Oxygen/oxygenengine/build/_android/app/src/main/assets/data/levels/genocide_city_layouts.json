@@ -1,0 +1,67 @@
+{
+  "id": "genocide_city_layout_proposal",
+  "title": "Genocide City",
+  "status": "design_only_not_loaded_by_game",
+  "reference": {
+    "description": "Original interpretation of the supplied Genocide City gridded concept map and industrial sprite sheet. Route arrangement is newly designed and does not trace the source sketch.",
+    "visuals": {
+      "backdrop": "purple void visible through structural gaps",
+      "terrain": "olive and gray industrial metal sprite language",
+      "accents": "limited red/orange machinery lights",
+      "shapes": "riveted plates, box supports, gantries, machinery columns, pointed metal silhouettes"
+    }
+  },
+  "selection": {
+    "option": "Genocide City Layout",
+    "values": ["normal", "wsir"],
+    "apply": "restart_stage",
+    "change_requires_restart": true
+  },
+  "shared_landmarks": [
+    "service entry / city approach",
+    "pressure hall",
+    "tower cluster",
+    "split shaft",
+    "conveyor works",
+    "central junction checkpoint",
+    "broken gantry",
+    "exit lift"
+  ],
+  "profiles": {
+    "normal": {
+      "display_name": "Normal",
+      "design_goal": "Compact, dense, maze-like route with frequent elevation changes.",
+      "sections": [
+        {"id":"entry","name":"Service Entry","main":"Low corridor opens into a small bay.","alternate":"Short overhead ledge reconnects before Pressure Hall."},
+        {"id":"pressure_hall","name":"Pressure Hall","main":"Ground passage below a metal ceiling.","alternate":"Upper gantry crosses the chamber; falls return to the main passage."},
+        {"id":"tower_cluster","name":"Tower Cluster","main":"Uneven floor route between large support blocks.","alternate":"Stepped platforms climb over the blocks."},
+        {"id":"split_shaft","name":"Split Shaft","main":"Lower service passage.","alternate":"Narrow upper ledges drop to the same lower exit."},
+        {"id":"conveyor_works","name":"Conveyor Works","main":"Ground-level machinery run.","alternate":"Overhead maintenance ledge drops back to the main path."},
+        {"id":"central_junction","name":"Central Junction","main":"Broad central floor to the gantry.","alternate":"Side alcove and mid-height ledge reconnect at the far wall.","checkpoint":true},
+        {"id":"broken_gantry","name":"Broken Gantry","main":"Short sequence of broad jumps to the goal.","alternate":"Lower recovery path beneath the gaps."}
+      ]
+    },
+    "wsir": {
+      "display_name": "S2 W.S.I.R.",
+      "design_goal": "More open chambers, clearer landmarks, smoother upper-route flow, and safe recovery lines while preserving the same progression.",
+      "sections": [
+        {"id":"city_approach","name":"City Approach","main":"Longer run beneath a broken overhead structure.","alternate":"Ramp reaches the roofline; low opening returns to the main route."},
+        {"id":"pressure_hall","name":"Pressure Hall","main":"Wider and taller chamber with separated pillars and a visible exit.","alternate":"Rooftop traverse reconnects at the tower base."},
+        {"id":"tower_cluster","name":"Tower Cluster","main":"Staggered climb with clear landing shelves.","alternate":"Lower floor is a traversable recovery route."},
+        {"id":"split_shaft","name":"Split Shaft","main":"Central descent into the lower works.","alternate":"Upper gantry and lower service lane both reconnect below; no required spike landing."},
+        {"id":"conveyor_works","name":"Conveyor Works","main":"Longer straight machinery rhythm with no forced waiting gate.","alternate":"Overhead maintenance path rejoins before Central Junction."},
+        {"id":"central_junction","name":"Central Junction","main":"Large hub with clearly visible exits.","alternate":"Upper and lower approaches meet here.","checkpoint":true},
+        {"id":"broken_gantry","name":"Broken Gantry","main":"Fast separated-platform sequence with recovery shelves.","alternate":"Lower recovery route rejoins at Exit Lift."},
+        {"id":"exit_lift","name":"Exit Lift","main":"Rising platforms open from the industrial interior to the purple skyline.","alternate":"Lower route rejoins before the goal."}
+      ]
+    }
+  },
+  "restart_contract": [
+    "Persist the selected profile using supported project options storage.",
+    "Resolve the profile before loading stage geometry.",
+    "On restart reset player, camera, objects, hazards, timers, and checkpoint state.",
+    "Load matching collision and visual data atomically as one profile.",
+    "If profile changes in-stage, indicate that restart is required rather than swapping geometry live."
+  ],
+  "implementation_note": "This proposal is documentation/data only. The current checked project does not expose a custom stage loader, stage-select API, layout format, options persistence API, or restart hook in its minimal entry script. No runtime integration is implied."
+}
